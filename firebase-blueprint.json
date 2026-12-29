@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil utilisateur et préférences personnelles de l'assistant IA.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Identifiant unique Firebase Auth du propriétaire.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Nom affiché de l'utilisateur.",
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL de l'avatar utilisateur.",
+          "maxLength": 500
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "description": "Préférence de thème clair ou sombre."
+        },
+        "preferredModel": {
+          "type": "string",
+          "enum": ["gemini-helium", "gemini-3.5-flash-lite", "gemini-helium-thinking"],
+          "description": "Modèle IA sélectionné par défaut."
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "description": "Langue de réponse préférée.",
+          "maxLength": 32
+        },
+        "systemPrompt": {
+          "type": "string",
+          "description": "Instructions personnalisées ajoutées au contexte de l'assistant.",
+          "maxLength": 1500
+        },
+        "plan": {
+          "type": "string",
+          "enum": ["gratuit", "premium", "professionnel"],
+          "description": "Formule SaaS active."
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "annual"],
+          "description": "Cycle de facturation choisi."
+        },
+        "monthlyMessageCount": {
+          "type": "number",
+          "description": "Nombre de messages envoyés dans le mois courant."
+        },
+        "monthlyResetKey": {
+          "type": "string",
+          "description": "Clé mensuelle de réinitialisation au format YYYY-MM.",
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de création."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Horodatage serveur de dernière mise à jour."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "theme",
+        "preferredModel",
+        "defaultLanguage",
+        "plan",
+        "billingCycle",
+        "monthlyMessageCount",
+        "monthlyResetKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Informations personnelles sensibles isolées (adresse e-mail).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Métadonnées d'une conversation enregistrée par l'utilisateur.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "modelId": {
+          "type": "string",
+          "enum": ["gemini-helium", "gemini-3.5-flash-lite", "gemini-helium-thinking"]
+        },
+        "useWebSearch": {
+          "type": "boolean"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "messageCount": {
+          "type": "number"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "modelId",
+        "useWebSearch",
+        "language",
+        "messageCount",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message individuel appartenant à une conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 60000
+        },
+        "modelId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "attachmentNames": {
+          "type": "array",
+          "description": "Noms des pièces jointes (max 5, aucun binaire stocké)."
+        },
+        "citationTitles": {
+          "type": "array",
+          "description": "Titres des sources web vérifiées (max 12)."
+        },
+        "citationUrls": {
+          "type": "array",
+          "description": "URLs des sources web vérifiées (max 12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "conversationId",
+        "role",
+        "content",
+        "modelId",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil utilisateur et préférences personnelles (accès strictement propriétaire)."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Données privées isolées contenant l'adresse e-mail de l'utilisateur."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Historique des conversations d'un utilisateur."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages d'une conversation d'un utilisateur."
+    }
+  }
+}

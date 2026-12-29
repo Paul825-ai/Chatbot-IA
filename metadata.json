@@ -1,0 +1,6 @@
+{
+  "name": "Verbe — Assistant IA SaaS",
+  "description": "Assistant conversationnel intelligent multifonctionnel avec streaming temps réel, recherche web, analyse de documents et d'images, conversations vocales, comptes utilisateurs et abonnements SaaS.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
